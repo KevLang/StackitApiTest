@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stackit API Test</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Stackit LLM API Test</h1>
+        <p class="intro">Token eintragen, Prompt senden und Antwort pruefen.</p>
+
+        <form id="testForm" class="form">
+          <label>
+            Token
+            <input id="token" type="password" placeholder="Bearer Token" required />
+          </label>
+
+          <label>
+            Base URL
+            <input id="baseUrl" type="text" placeholder="https://.../v1" required />
+          </label>
+
+          <label>
+            API Path
+            <input id="apiPath" type="text" value="/chat/completions" required />
+          </label>
+
+          <label>
+            Models Path
+            <input id="modelsPath" type="text" value="/models" required />
+          </label>
+
+          <label>
+            Model
+            <input id="model" type="text" placeholder="z. B. llama-3.1-70b-instruct" required />
+          </label>
+
+          <label>
+            System Prompt (optional)
+            <textarea id="systemPrompt" rows="3" placeholder="Du bist ein hilfreicher Assistent."></textarea>
+          </label>
+
+          <label>
+            User Prompt
+            <textarea id="userPrompt" rows="5" placeholder="Sag kurz Hallo." required></textarea>
+          </label>
+
+          <div class="row">
+            <label>
+              Temperature
+              <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.2" />
+            </label>
+
+            <label>
+              Max Tokens
+              <input id="maxTokens" type="number" min="1" step="1" value="512" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="submitBtn" type="submit">Request senden</button>
+            <button id="modelsBtn" type="button">GET /models</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel output">
+        <h2>Antwort</h2>
+        <pre id="result">Noch keine Anfrage gesendet.</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

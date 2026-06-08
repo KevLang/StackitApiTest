@@ -1,0 +1,13 @@
+{
+  "name": "stackit-api-test-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rudimentaere Testoberflaeche fuer Stackit LLM API via Token",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
